@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NAMO - Login</title>
+    <style>
+        body { font-family: 'Arial Black', sans-serif; background: #0055A5; padding: 20px; }
+        .box { background: white; max-width: 400px; margin: 90px auto; padding: 35px; border: 5px solid #000; box-shadow: 10px 10px 0 #FFD800; border-radius: 16px; text-align: center; }
+        input { width: 88%; padding: 14px; margin: 12px 0; border: 4px solid #000; font-size: 16px; border-radius: 8px; font-weight: bold; box-sizing: border-box; }
+        button { background: #E1251B; color: white; padding: 14px 0; border: 4px solid #000; font-weight: bold; cursor: pointer; font-size: 16px; border-radius: 8px; width: 88%; text-transform: uppercase; box-shadow: 4px 4px 0 #000; }
+        .toggle-container { display: flex; align-items: center; justify-content: flex-start; margin-left: 25px; margin-top: -2px; margin-bottom: 15px; font-family: sans-serif; font-size: 14px; font-weight: bold; color: #444; }
+        .toggle-container input { width: auto; margin-right: 8px; }
+        a { color: #0055A5; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2 style="color: #E1251B; margin: 0 0 25px 0; font-size: 28px; text-transform: uppercase;">Login Terminal</h2>
+        
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <p style="color: #E1251B; font-size: 14px; font-weight: bold;">{{ message }}</p>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="text" name="username" placeholder="Username" required><br>
+            <input type="password" name="password" id="loginPassword" placeholder="Password" required><br>
+            
+            <div class="toggle-container">
+                <input type="checkbox" id="showLoginPass" onclick="document.getElementById('loginPassword').type = this.checked ? 'text' : 'password'">
+                <label for="showLoginPass" style="cursor: pointer;">Show Password</label>
+            </div>
+            
+            <button type="submit">Verify Session</button>
+        </form>
+        <p style="font-size: 14px; color: #777; margin-top: 20px;">Unregistered? <a href="/signup">Sign Up Here</a></p>
+    </div>
+</body>
+</html>

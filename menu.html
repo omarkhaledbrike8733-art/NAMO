@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NAMO - Central Terminal</title>
+    <style>
+        body { font-family: 'Arial Black', sans-serif; background: radial-gradient(circle, #222 0%, #050505 100%); color: white; margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; position: relative; }
+        .menu-container { background: rgba(15, 15, 15, 0.95); border: 5px solid #FFD800; box-shadow: 0px 0px 40px rgba(255, 216, 0, 0.25); border-radius: 24px; padding: 45px; text-align: center; width: 400px; box-shadow: 10px 10px 0 #000; }
+        h1 { font-size: 52px; color: #E1251B; margin: 0 0 10px 0; text-shadow: 3px 3px 0 #FFD800, 6px 6px 0 #000; letter-spacing: 3px; }
+        p { color: #888; font-family: sans-serif; font-weight: bold; margin-bottom: 35px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+        .main-btn { display: block; padding: 16px 0; margin: 20px 0; font-size: 18px; font-weight: bold; color: white; border: 4px solid #000; border-radius: 12px; cursor: pointer; text-decoration: none; box-shadow: 5px 5px 0 #000; text-transform: uppercase; transition: transform 0.1s; text-align: center; }
+        .main-btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 #000; }
+        .btn-signup { background: #00AA47; }
+        .btn-login { background: #0055A5; }
+        .admin-corner { position: absolute; bottom: 25px; right: 25px; }
+        .btn-admin { background: #1a1a1a; color: #666; font-size: 12px; padding: 10px 18px; border: 3px solid #333; border-radius: 8px; text-decoration: none; font-weight: bold; text-transform: uppercase; }
+        .btn-admin:hover { background: #E1251B; color: white; border-color: #000; box-shadow: 3px 3px 0 #000; }
+    </style>
+</head>
+<body>
+    <div class="menu-container">
+        <h1>🧱 NAMO</h1>
+        <p>Production Grid Authentication</p>
+        <a href="/signup" class="main-btn btn-signup">Create Profile</a>
+        <a href="/login" class="main-btn btn-login">Login Terminal</a>
+    </div>
+    <div class="admin-corner">
+        <a href="/signup" class="btn-admin">⚙️ Admin Registry</a>
+    </div>
+</body>
+</html>

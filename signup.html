@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NAMO - Registry</title>
+    <style>
+        body { font-family: 'Arial Black', sans-serif; background: #111; color: white; padding: 20px; }
+        .box { background: #161616; max-width: 420px; margin: 50px auto; padding: 35px; border: 5px solid #00AA47; box-shadow: 10px 10px 0 #000; border-radius: 16px; text-align: center; }
+        input, select { width: 88%; padding: 14px; margin: 12px 0; border: 4px solid #000; font-size: 16px; border-radius: 8px; background: white; color: black; font-weight: bold; box-sizing: border-box; }
+        button { background: #00AA47; color: white; padding: 14px 0; border: 4px solid #000; font-weight: bold; cursor: pointer; font-size: 16px; border-radius: 8px; width: 88%; text-transform: uppercase; box-shadow: 4px 4px 0 #000; }
+        .toggle-container { display: flex; align-items: center; justify-content: flex-start; margin-left: 25px; margin-top: -2px; margin-bottom: 15px; font-family: sans-serif; font-size: 14px; color: #888; font-weight: bold; }
+        .toggle-container input { width: auto; margin-right: 8px; }
+        a { color: #00AA47; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2 style="color: #00AA47; margin: 0 0 25px 0; font-size: 28px; text-transform: uppercase;">Create Profile</h2>
+        
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <p style="color: #E1251B; font-size: 14px; font-weight: bold; background: rgba(225,37,27,0.1); padding: 10px; border-radius: 6px; border: 2px solid #E1251B;">{{ message }}</p>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="text" name="username" placeholder="Username" required><br>
+            <input type="password" name="password" id="signupPassword" placeholder="Password" required><br>
+            
+            <div class="toggle-container">
+                <input type="checkbox" id="showSignupPass" onclick="document.getElementById('signupPassword').type = this.checked ? 'text' : 'password'">
+                <label for="showSignupPass" style="cursor: pointer;">Show Password</label>
+            </div>
+            
+            <select name="role" id="role" onchange="document.getElementById('ap').style.display = this.value === 'admin' ? 'block' : 'none';">
+                <option value="user">Regular Customer</option>
+                <option value="admin">System Administrator</option>
+            </select>
+            
+            <div id="ap" style="display: none;">
+                <input type="password" name="admin_password" id="adminMasterPassword" placeholder="Enter Secret Master Admin Key">
+                <div class="toggle-container" style="margin-left: 2px;">
+                    <input type="checkbox" id="showMasterPass" onclick="document.getElementById('adminMasterPassword').type = this.checked ? 'text' : 'password'">
+                    <label for="showMasterPass" style="cursor: pointer;">Show Auth Key</label>
+                </div>
+            </div>
+            <br>
+            <button type="submit">Compile Account</button>
+        </form>
+        <p style="font-size: 14px; color: #666; margin-top: 20px;">Existing asset? <a href="/login">Login Here</a></p>
+    </div>
+</body>
+</html>
